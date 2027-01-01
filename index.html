@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <!-- सदस्यों की जमा राशी (तारीख वाइस) -->
+    <!-- सदस्यों की जमा राशी (तारीख वाइस व सीरियल क्रम में) -->
     <div class="card">
         <h3>📋 सदस्यों की जमा राशी (तारीख वाइस)</h3>
         <table class="jama-table">
@@ -96,10 +96,10 @@
         </table>
 
         <div class="summary-box">
-            <div class="hisab-row"><span>टोटल जमा ₹ -</span> <span id="mj-total-jama">3700₹</span></div>
+            <div class="hisab-row"><span>टोटल जमा ₹ -</span> <span id="mj-total-jama">3300₹</span></div>
             <div class="hisab-row" style="color: #c62828;"><span>कुल खर्च ₹ -</span> <span id="mj-total-kharch">1250₹</span></div>
             <div class="hisab-row" style="color: #2e7d32; border-top: 1px dashed #ccc; padding-top: 6px; font-size: 17px;">
-                <span>बाकी जमा ₹ -</span> <span id="mj-baki-jama">2450₹</span>
+                <span>बाकी जमा ₹ -</span> <span id="mj-baki-jama">2050₹</span>
             </div>
         </div>
 
@@ -109,19 +109,7 @@
 
         <div class="admin-panel">
             <h4>➕ सदस्य की तारीख-वाइस जमा राशी जोड़ें (Admin)</h4>
-            <select id="select-member-jama">
-                <option value="0">1) श्री कुंजीलाल सावलकर (अध्यक्ष)</option>
-                <option value="1">2) श्री दयाराम मावस्कर (उपाध्यक्ष)</option>
-                <option value="2">3) श्री बिनेश सावलकर (सचिव)</option>
-                <option value="3">4) श्री नारायण मावस्कर</option>
-                <option value="4">5) श्री गणेश बेठेकर</option>
-                <option value="5">6) श्री सुखलाल जामुनकर</option>
-                <option value="6">7) श्री संतुलाल सावलकर</option>
-                <option value="7">8) श्री रामजी सावलकर</option>
-                <option value="8">9) श्री सुखराम जामुनकर</option>
-                <option value="9">10) श्री संतोष बेठेकर</option>
-                <option value="10">11) श्री गोपाल खडके</option>
-            </select>
+            <select id="select-member-jama"></select>
             <input type="date" id="input-member-date">
             <input type="number" id="input-member-amount" placeholder="जमा राशी लिखें (जैसे 100 या 200)">
             <button type="button" class="save-btn" onclick="addMemberJamaEntry()">तारीख व राशी जोड़ें</button>
@@ -176,10 +164,10 @@
         <h3>👥 मंडल पदाधिकारी व सदस्य</h3>
         
         <div class="pad-box">
-            <p><b>• अध्यक्ष:</b> श्री कुंजीलाल सावलकर</p>
-            <p><b>• उपाध्यक्ष:</b> श्री दयाराम मावस्कर</p>
-            <p><b>• सचिव:</b> श्री बिनेश सावलकर</p>
-            <p><b>• कोषाध्यक्ष:</b> श्री गोपाल खडके</p>
+            <p><b>1. अध्यक्ष:</b> श्री कुंजीलाल सावलकर</p>
+            <p><b>2. उपाध्यक्ष:</b> श्री दयाराम मावस्कर</p>
+            <p><b>3. सचिव:</b> श्री बिनेश सावलकर</p>
+            <p><b>4. कोषाध्यक्ष:</b> श्री गोपाल खडके</p>
         </div>
 
         <h4 style="margin: 10px 0 5px; color: #555;">अन्य सदस्य व कलाकार:</h4>
@@ -283,7 +271,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // आज की तारीख डिफ़ॉल्ट सेट करें
     document.getElementById("input-member-date").valueAsDate = new Date();
 
     onSnapshot(doc(db, "mandal_data", "security"), (docSnap) => {
@@ -341,20 +328,25 @@
         }
     };
 
-    // --- सदस्यों की तारीख-वाइस जमा राशी ---
-    let memberJamaList = [
-        { name: "1) श्री कुंजीलाल सावलकर (अध्यक्ष)", entries: [{ date: "01/01/2027", amount: 400 }] },
-        { name: "2) श्री दयाराम मावस्कर (उपाध्यक्ष)", entries: [{ date: "01/01/2027", amount: 400 }] },
-        { name: "3) श्री बिनेश सावलकर (सचिव)", entries: [{ date: "01/01/2027", amount: 400 }] },
-        { name: "4) श्री नारायण मावस्कर", entries: [{ date: "01/01/2027", amount: 200 }] },
-        { name: "5) श्री गणेश बेठेकर", entries: [{ date: "01/01/2027", amount: 200 }] },
-        { name: "6) श्री सुखलाल जामुनकर", entries: [{ date: "01/01/2027", amount: 400 }] },
-        { name: "7) श्री संतुलाल सावलकर", entries: [{ date: "01/01/2027", amount: 400 }] },
-        { name: "8) श्री रामजी सावलकर", entries: [{ date: "01/01/2027", amount: 300 }] },
-        { name: "9) श्री सुखराम जामुनकर", entries: [{ date: "01/01/2027", amount: 400 }] },
-        { name: "10) श्री संतोष बेठेकर", entries: [{ date: "01/01/2027", amount: 200 }] },
-        { name: "11) श्री गोपाल खडके", entries: [{ date: "01/01/2027", amount: 400 }] }
+    // --- सदस्यों की तारीख-वाइस जमा राशी (मंडल पदाधिकारी व सदस्य के 1 से 11 सीरियल क्रम में) ---
+    const serialMembersTemplate = [
+        { key: "कुंजीलाल", name: "श्री कुंजीलाल सावलकर (अध्यक्ष)", defaultAmt: 400 },
+        { key: "दयाराम", name: "श्री दयाराम मावस्कर (उपाध्यक्ष)", defaultAmt: 400 },
+        { key: "बिनेश", name: "श्री बिनेश सावलकर (सचिव)", defaultAmt: 400 },
+        { key: "गोपाल", name: "श्री गोपाल खडके (कोषाध्यक्ष)", defaultAmt: 400 },
+        { key: "रामजी", name: "श्री रामजी सावलकर", defaultAmt: 300 },
+        { key: "नारायण", name: "श्री नारायण मावस्कर", defaultAmt: 200 },
+        { key: "गणेश", name: "श्री गणेश बेठेकर", defaultAmt: 200 },
+        { key: "सन्तु", altKey: "संतुलाल", name: "श्री सन्तु सावलकर", defaultAmt: 400 },
+        { key: "सुखराम", name: "श्री सुखराम जामुनकर", defaultAmt: 400 },
+        { key: "संतोष", name: "श्री संतोष बेठेकर", defaultAmt: 200 },
+        { key: "सुधीर", name: "श्री सुधीर बेठेकर", defaultAmt: 0 }
     ];
+
+    let memberJamaList = serialMembersTemplate.map(t => ({
+        name: t.name,
+        entries: t.defaultAmt > 0 ? [{ date: "01/01/2027", amount: t.defaultAmt }] : []
+    }));
     let mjKharch = 1250;
 
     function formatDateDDMMYYYY(isoDate) {
@@ -366,11 +358,17 @@
 
     window.renderMemberJama = function() {
         const tbody = document.getElementById("member-jama-list");
+        const selectEl = document.getElementById("select-member-jama");
+        const prevSelected = selectEl.value;
         tbody.innerHTML = "";
+        selectEl.innerHTML = "";
         let grandTotal = 0;
 
         memberJamaList.forEach((m, mIdx) => {
-            const entries = Array.isArray(m.entries) ? m.entries : (m.amount ? [{ date: "पुराना जमा", amount: m.amount }] : []);
+            const displayName = `${mIdx + 1}) ${m.name}`;
+            selectEl.innerHTML += `<option value="${mIdx}">${displayName}</option>`;
+
+            const entries = Array.isArray(m.entries) ? m.entries : [];
             let memberSum = 0;
             let chipsHtml = "";
 
@@ -383,12 +381,16 @@
             grandTotal += memberSum;
             tbody.innerHTML += `<tr>
                 <td>
-                    <div style="font-weight: bold; margin-bottom: 4px;">${m.name}</div>
+                    <div style="font-weight: bold; margin-bottom: 4px;">${displayName}</div>
                     <div>${chipsHtml || '<span style="font-size:12px;color:#888;">कोई जमा नहीं</span>'}</div>
                 </td>
                 <td style="text-align: right; font-weight: bold; color: #2e7d32; font-size: 16px;">${memberSum}₹</td>
             </tr>`;
         });
+
+        if (prevSelected && Number(prevSelected) < memberJamaList.length) {
+            selectEl.value = prevSelected;
+        }
 
         document.getElementById("mj-total-jama").innerText = grandTotal + "₹";
         document.getElementById("mj-total-kharch").innerText = mjKharch + "₹";
@@ -396,14 +398,26 @@
     };
     window.renderMemberJama();
 
-    onSnapshot(doc(db, "mandal_data", "member_jama_hisab"), (docSnap) => {
+    onSnapshot(doc(db, "mandal_data", "member_jama_hisab"), async (docSnap) => {
         if (docSnap.exists()) {
             const d = docSnap.data();
             if (d.list) {
-                memberJamaList = d.list.map(item => ({
-                    name: item.name,
-                    entries: Array.isArray(item.entries) ? item.entries : (item.amount ? [{ date: "01/01/2027", amount: item.amount }] : [])
-                }));
+                const orderedList = serialMembersTemplate.map(t => {
+                    const found = d.list.find(item => item.name && (item.name.includes(t.key) || (t.altKey && item.name.includes(t.altKey))));
+                    if (found) {
+                        return {
+                            name: t.name,
+                            entries: Array.isArray(found.entries) ? found.entries : (found.amount ? [{ date: "01/01/2027", amount: found.amount }] : [])
+                        };
+                    }
+                    return { name: t.name, entries: [] };
+                });
+
+                const needsSync = d.list.length !== orderedList.length || d.list.some((item, idx) => item.name !== orderedList[idx].name);
+                memberJamaList = orderedList;
+                if (needsSync) {
+                    await setDoc(doc(db, "mandal_data", "member_jama_hisab"), { list: memberJamaList, kharch: d.kharch ?? mjKharch });
+                }
             }
             if (d.kharch !== undefined) mjKharch = Number(d.kharch);
             window.renderMemberJama();
