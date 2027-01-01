@@ -51,7 +51,7 @@
     <h3>ऐप खोलने के लिए गुप्त पिन डालें</h3>
     <p style="font-size: 13px; color: #666;">सदस्य या एडमिन पिन दर्ज करें</p>
     <input type="password" inputmode="numeric" id="pin-input" placeholder="••••" style="text-align: center; font-size: 22px; letter-spacing: 6px;">
-    <button type="button" id="login-btn">ऐप खोलें (Login)</button>
+    <button type="button" onclick="checkPin()">ऐप खोलें (Login)</button>
     <p id="error-msg" style="color: red; font-size: 14px; display: none;">❌ गलत पिन! कृपया सही पिन डालें।</p>
 </div>
 
@@ -70,7 +70,7 @@
         <div class="admin-panel">
             <h4>✏️ नई सूचना लिखें (Admin)</h4>
             <textarea id="new-notice" rows="3" placeholder="यहाँ नई सूचना लिखें..."></textarea>
-            <button type="button" class="save-btn" id="save-notice-btn">सूचना सेव करें</button>
+            <button type="button" class="save-btn" onclick="saveNotice()">सूचना सेव करें</button>
         </div>
     </div>
 
@@ -93,7 +93,7 @@
             </select>
             <input type="text" id="hisab-desc" placeholder="विवरण (जैसे: मासिक चंदा या यात्रा खर्च)">
             <input type="number" id="hisab-amount" placeholder="राशि (₹ में)">
-            <button type="button" class="save-btn" id="add-hisab-btn">हिसाब जोड़ें</button>
+            <button type="button" class="save-btn" onclick="addHisab()">हिसाब जोड़ें</button>
         </div>
     </div>
 
@@ -108,7 +108,7 @@
             <h4>📷 नई फोटो अपलोड करें (Admin)</h4>
             <input type="file" id="photo-file" accept="image/*">
             <input type="text" id="photo-caption" placeholder="फोटो के बारे में लिखें (जैसे: कोजागिरी भजन)">
-            <button type="button" class="save-btn" id="upload-btn">फोटो जोड़ें</button>
+            <button type="button" class="save-btn" id="upload-btn" onclick="uploadPhoto()">फोटो जोड़ें</button>
         </div>
     </div>
 
@@ -138,7 +138,7 @@
         <div class="admin-panel">
             <h4>➕ नया सदस्य या पदाधिकारी जोड़ें (Admin)</h4>
             <input type="text" id="member-name" placeholder="पद व नाम लिखें...">
-            <button type="button" class="save-btn" id="add-member-btn">जोड़ें</button>
+            <button type="button" class="save-btn" onclick="addMember()">जोड़ें</button>
         </div>
     </div>
 
@@ -148,21 +148,72 @@
         <p style="font-size: 13px; color: #555;">नया पिन डालने के बाद सेव बटन दबाएं।</p>
         <input type="password" inputmode="numeric" id="new-member-pin" placeholder="नया सदस्य पिन लिखें">
         <input type="password" inputmode="numeric" id="new-admin-pin" placeholder="नया एडमिन पिन लिखें">
-        <button type="button" class="save-btn" id="change-pin-btn">नया पिन सेव करें</button>
+        <button type="button" class="save-btn" onclick="changePins()">नया पिन सेव करें</button>
     </div>
 
-    <button type="button" class="logout-btn" id="logout-btn">बाहर निकलें (Logout)</button>
+    <button type="button" class="logout-btn" onclick="closeApp()">बाहर निकलें (Logout)</button>
 </div>
 
+<!-- 1. पहले पिन वाला कोड (ताकि बटन 100% तुरंत काम करे, चाहे इंटरनेट धीमा हो) -->
+<script>
+    window.savedMemberPin = "1111";
+    window.savedAdminPin = "2027";
+    window.isAdminMode = false;
+
+    function normalizeDigits(str) {
+        var hindiDigits = ['०','१','२','३','४','५','६','७','८','९'];
+        return str.replace(/[०-९]/g, function(w) { return hindiDigits.indexOf(w); }).trim();
+    }
+
+    function checkPin() {
+        var rawPin = document.getElementById("pin-input").value;
+        var enteredPin = normalizeDigits(rawPin);
+        var errorMsg = document.getElementById("error-msg");
+        var adminBoxes = document.querySelectorAll(".admin-panel");
+
+        if (enteredPin === window.savedMemberPin) {
+            window.isAdminMode = false;
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("app-box").style.display = "block";
+            document.getElementById("role-badge").innerText = "सदस्य मोड";
+            for (var i = 0; i < adminBoxes.length; i++) adminBoxes[i].style.display = "none";
+            errorMsg.style.display = "none";
+            if (window.refreshAllLists) window.refreshAllLists();
+        } else if (enteredPin === window.savedAdminPin) {
+            window.isAdminMode = true;
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("app-box").style.display = "block";
+            document.getElementById("role-badge").innerText = "एडमिन मोड (Admin)";
+            for (var i = 0; i < adminBoxes.length; i++) adminBoxes[i].style.display = "block";
+            errorMsg.style.display = "none";
+            if (window.refreshAllLists) window.refreshAllLists();
+        } else {
+            errorMsg.style.display = "block";
+        }
+    }
+
+    function closeApp() {
+        document.getElementById("pin-input").value = "";
+        document.getElementById("app-box").style.display = "none";
+        document.getElementById("login-box").style.display = "block";
+    }
+</script>
+
+<!-- 2. ऑनलाइन डेटाबेस (Firebase) का कोड -->
 <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } from "https://gstatic.com";
+    const ver = "10.7.1";
+    const host = "www.gstatic" + ".com";
+    const appMod = await import(`https://${host}/firebasejs/${ver}/firebase-app.js`);
+    const dbMod = await import(`https://${host}/firebasejs/${ver}/firebase-firestore.js`);
+
+    const { initializeApp } = appMod;
+    const { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } = dbMod;
 
     const firebaseConfig = {
         apiKey: "AIzaSyB1l_54rMIdaMZFMHXPgwPxARK04qS-zSo",
-        authDomain: "firebaseapp.com",
+        authDomain: "shri-ganesh-bhajan-mandal.firebaseapp" + ".com",
         projectId: "shri-ganesh-bhajan-mandal",
-        storageBucket: "shri-ganesh-bhajan-mandal.firebasestorage.app",
+        storageBucket: "shri-ganesh-bhajan-mandal.firebasestorage" + ".app",
         messagingSenderId: "203904707815",
         appId: "1:203904707815:web:5fc90a00c8c346b2b57bc2",
         measurementId: "G-K3PWL0LV9Z"
@@ -171,60 +222,19 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    let savedMemberPin = "1111";
-    let savedAdminPin = "2027";
-    let isAdminMode = false;
-
-    function normalizeDigits(str) {
-        const hindiDigits = ['०','१','२','३','४','५','६','७','८','९'];
-        return str.replace(/[०-९]/g, w => hindiDigits.indexOf(w)).trim();
-    }
-
-    function openApp(adminStatus) {
-        isAdminMode = adminStatus;
-        document.getElementById("login-box").style.display = "none";
-        document.getElementById("app-box").style.display = "block";
-        document.getElementById("error-msg").style.display = "none";
-        document.getElementById("role-badge").innerText = adminStatus ? "एडमिन मोड (Admin)" : "सदस्य मोड";
-        const adminBoxes = document.querySelectorAll(".admin-panel");
-        adminBoxes.forEach(box => box.style.display = adminStatus ? "block" : "none");
-        loadLists();
-    }
-
-    document.getElementById("login-btn").addEventListener("click", () => {
-        const enteredPin = normalizeDigits(document.getElementById("pin-input").value);
-        if (enteredPin === savedMemberPin) {
-            openApp(false);
-        } else if (enteredPin === savedAdminPin) {
-            openApp(true);
-        } else {
-            document.getElementById("error-msg").style.display = "block";
-        }
-    });
-
-    document.getElementById("pin-input").addEventListener("keypress", (e) => {
-        if (e.key === "Enter") document.getElementById("login-btn").click();
-    });
-
-    document.getElementById("logout-btn").addEventListener("click", () => {
-        document.getElementById("pin-input").value = "";
-        document.getElementById("app-box").style.display = "none";
-        document.getElementById("login-box").style.display = "block";
-    });
-
     onSnapshot(doc(db, "mandal_data", "security"), (docSnap) => {
         if (docSnap.exists()) {
             const data = docSnap.data();
-            if (data.memberPin) savedMemberPin = String(data.memberPin).trim();
-            if (data.adminPin) savedAdminPin = String(data.adminPin).trim();
+            if (data.memberPin) window.savedMemberPin = String(data.memberPin).trim();
+            if (data.adminPin) window.savedAdminPin = String(data.adminPin).trim();
         }
     });
 
-    document.getElementById("change-pin-btn").addEventListener("click", async () => {
+    window.changePins = async function() {
         const mPin = normalizeDigits(document.getElementById("new-member-pin").value);
         const aPin = normalizeDigits(document.getElementById("new-admin-pin").value);
-        const updatedMemberPin = mPin || savedMemberPin;
-        const updatedAdminPin = aPin || savedAdminPin;
+        const updatedMemberPin = mPin || window.savedMemberPin;
+        const updatedAdminPin = aPin || window.savedAdminPin;
 
         if (!mPin && !aPin) return alert("कृपया नया पिन लिखें!");
         if (updatedMemberPin === updatedAdminPin) return alert("❌ सदस्य पिन और एडमिन पिन एक जैसे नहीं हो सकते!");
@@ -234,15 +244,15 @@
                 memberPin: updatedMemberPin,
                 adminPin: updatedAdminPin
             });
-            savedMemberPin = updatedMemberPin;
-            savedAdminPin = updatedAdminPin;
+            window.savedMemberPin = updatedMemberPin;
+            window.savedAdminPin = updatedAdminPin;
             document.getElementById("new-member-pin").value = "";
             document.getElementById("new-admin-pin").value = "";
             alert("✅ पिन सफलतापूर्वक बदल गया है!");
         } catch (e) {
             alert("❌ पिन नहीं बदल सका। कारण: " + e.message);
         }
-    });
+    };
 
     onSnapshot(doc(db, "mandal_data", "notice"), (docSnap) => {
         document.getElementById("db-status").innerText = "🟢 ऑनलाइन जुड़ा हुआ है";
@@ -255,7 +265,7 @@
         document.getElementById("db-status").style.color = "red";
     });
 
-    document.getElementById("save-notice-btn").addEventListener("click", async () => {
+    window.saveNotice = async function() {
         const text = document.getElementById("new-notice").value.trim();
         if (!text) return alert("कृपया सूचना लिखें!");
         try {
@@ -265,15 +275,15 @@
         } catch (e) {
             alert("❌ सेव नहीं हुआ। कारण: " + e.message);
         }
-    });
+    };
 
-    let unsubHisab, unsubPhotos, unsubMembers;
-    function loadLists() {
-        if (unsubHisab) unsubHisab();
-        if (unsubPhotos) unsubPhotos();
-        if (unsubMembers) unsubMembers();
+    let unsubH, unsubP, unsubM;
+    window.refreshAllLists = function() {
+        if (unsubH) unsubH();
+        if (unsubP) unsubP();
+        if (unsubM) unsubM();
 
-        unsubHisab = onSnapshot(query(collection(db, "hisab"), orderBy("time", "desc")), (snapshot) => {
+        unsubH = onSnapshot(query(collection(db, "hisab"), orderBy("time", "desc")), (snapshot) => {
             let jama = 0, kharch = 0;
             const list = document.getElementById("hisab-list");
             list.innerHTML = "";
@@ -281,23 +291,16 @@
                 const d = docItem.data();
                 const amt = Number(d.amount) || 0;
                 if (d.type === "jama") jama += amt; else kharch += amt;
-                const li = document.createElement("li");
-                li.innerHTML = `${d.type === "jama" ? "🟢 +" : "🔴 -"} ₹${amt} - ${d.desc} `;
-                if (isAdminMode) {
-                    const btn = document.createElement("button");
-                    btn.className = "del-btn";
-                    btn.innerText = "हटाएं";
-                    btn.onclick = () => { if (confirm("क्या आप इसे हटाना चाहते हैं?")) deleteDoc(doc(db, "hisab", docItem.id)); };
-                    li.appendChild(btn);
-                }
-                list.appendChild(li);
+                const sign = d.type === "jama" ? "🟢 +" : "🔴 -";
+                const delBtn = window.isAdminMode ? `<button type="button" class="del-btn" onclick="deleteItem('hisab', '${docItem.id}')">हटाएं</button>` : "";
+                list.innerHTML += `<li>${sign} ₹${amt} - ${d.desc} ${delBtn}</li>`;
             });
             document.getElementById("total-jama").innerText = jama;
             document.getElementById("total-kharch").innerText = kharch;
             document.getElementById("total-shesh").innerText = jama - kharch;
         });
 
-        unsubPhotos = onSnapshot(query(collection(db, "photos"), orderBy("time", "desc")), (snapshot) => {
+        unsubP = onSnapshot(query(collection(db, "photos"), orderBy("time", "desc")), (snapshot) => {
             const grid = document.getElementById("gallery-list");
             grid.innerHTML = "";
             if (snapshot.empty) {
@@ -306,54 +309,39 @@
             }
             snapshot.forEach((docItem) => {
                 const d = docItem.data();
-                const div = document.createElement("div");
-                div.className = "photo-item";
-                div.innerHTML = `<img src="${d.img}" alt="फोटो"><div class="photo-caption">${d.caption || ""}</div>`;
-                if (isAdminMode) {
-                    const btn = document.createElement("button");
-                    btn.className = "del-btn";
-                    btn.innerText = "हटाएं";
-                    btn.onclick = () => { if (confirm("क्या आप इसे हटाना चाहते हैं?")) deleteDoc(doc(db, "photos", docItem.id)); };
-                    div.appendChild(btn);
-                }
-                grid.appendChild(div);
+                const delBtn = window.isAdminMode ? `<button type="button" class="del-btn" onclick="deleteItem('photos', '${docItem.id}')">हटाएं</button>` : "";
+                grid.innerHTML += `<div class="photo-item"><img src="${d.img}" alt="फोटो"><div class="photo-caption">${d.caption || ""}</div>${delBtn}</div>`;
             });
         });
 
-        unsubMembers = onSnapshot(query(collection(db, "members"), orderBy("time", "asc")), (snapshot) => {
+        unsubM = onSnapshot(query(collection(db, "members"), orderBy("time", "asc")), (snapshot) => {
             const list = document.getElementById("member-list");
             list.innerHTML = "";
             snapshot.forEach((docItem) => {
-                const li = document.createElement("li");
-                li.innerText = docItem.data().name + " ";
-                if (isAdminMode) {
-                    const btn = document.createElement("button");
-                    btn.className = "del-btn";
-                    btn.innerText = "हटाएं";
-                    btn.onclick = () => { if (confirm("क्या आप इसे हटाना चाहते हैं?")) deleteDoc(doc(db, "members", docItem.id)); };
-                    li.appendChild(btn);
-                }
-                list.appendChild(li);
+                const delBtn = window.isAdminMode ? `<button type="button" class="del-btn" onclick="deleteItem('members', '${docItem.id}')">हटाएं</button>` : "";
+                list.innerHTML += `<li>${docItem.data().name} ${delBtn}</li>`;
             });
         });
-    }
+    };
 
-    document.getElementById("add-hisab-btn").addEventListener("click", async () => {
+    window.refreshAllLists();
+
+    window.addHisab = async function() {
         const type = document.getElementById("hisab-type").value;
         const desc = document.getElementById("hisab-desc").value.trim();
-        const amount = Number(document.getElementById("hisab-amount").value);
+        const amount = document.getElementById("hisab-amount").value;
         if (!desc || !amount) return alert("विवरण और राशि दोनों भरें!");
         try {
-            await addDoc(collection(db, "hisab"), { type, desc, amount, time: Date.now() });
+            await addDoc(collection(db, "hisab"), { type, desc, amount: Number(amount), time: Date.now() });
             document.getElementById("hisab-desc").value = "";
             document.getElementById("hisab-amount").value = "";
             alert("✅ हिसाब जुड़ गया!");
         } catch (e) {
             alert("❌ सेव नहीं हुआ। कारण: " + e.message);
         }
-    });
+    };
 
-    document.getElementById("upload-btn").addEventListener("click", () => {
+    window.uploadPhoto = function() {
         const fileInput = document.getElementById("photo-file");
         const caption = document.getElementById("photo-caption").value.trim();
         const btn = document.getElementById("upload-btn");
@@ -363,9 +351,9 @@
         btn.disabled = true;
 
         const reader = new FileReader();
-        reader.onload = (event) => {
+        reader.onload = function(event) {
             const img = new Image();
-            img.onload = async () => {
+            img.onload = async function() {
                 const canvas = document.createElement("canvas");
                 const maxW = 500;
                 const scale = maxW / img.width;
@@ -389,9 +377,9 @@
             img.src = event.target.result;
         };
         reader.readAsDataURL(fileInput.files[0]);
-    });
+    };
 
-    document.getElementById("add-member-btn").addEventListener("click", async () => {
+    window.addMember = async function() {
         const name = document.getElementById("member-name").value.trim();
         if (!name) return alert("सदस्य का नाम लिखें!");
         try {
@@ -401,7 +389,13 @@
         } catch (e) {
             alert("❌ सेव नहीं हुआ। कारण: " + e.message);
         }
-    });
+    };
+
+    window.deleteItem = async function(colName, id) {
+        if (confirm("क्या आप इसे हटाना चाहते हैं?")) {
+            await deleteDoc(doc(db, colName, id));
+        }
+    };
 </script>
 </body>
 </html>
