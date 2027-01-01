@@ -155,15 +155,14 @@
 </div>
 
 <script type="module">
-    const sdkBase = "https://www." + "gstatic.com";
-    const { initializeApp } = await import(sdkBase + "firebase-app.js");
-    const { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } = await import(sdkBase + "firebase-firestore.js");
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } from "https://gstatic.com";
 
     const firebaseConfig = {
         apiKey: "AIzaSyB1l_54rMIdaMZFMHXPgwPxARK04qS-zSo",
-        authDomain: "shri-ganesh-bhajan-mandal" + ".firebaseapp.com",
+        authDomain: "firebaseapp.com",
         projectId: "shri-ganesh-bhajan-mandal",
-        storageBucket: "shri-ganesh-bhajan-mandal" + ".firebasestorage.app",
+        storageBucket: "shri-ganesh-bhajan-mandal.firebasestorage.app",
         messagingSenderId: "203904707815",
         appId: "1:203904707815:web:5fc90a00c8c346b2b57bc2",
         measurementId: "G-K3PWL0LV9Z"
