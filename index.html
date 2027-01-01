@@ -12,7 +12,7 @@
         
         /* लॉगिन स्क्रीन */
         #login-box { max-width: 350px; margin: 40px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
-        input, textarea, select { width: 92%; padding: 10px; margin: 8px 0; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        input, textarea, select { width: 92%; padding: 12px; margin: 8px 0; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
         button { background: #e65100; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 5px; cursor: pointer; width: 92%; font-weight: bold; margin-top: 5px; }
         button:active { background: #bf360c; }
         
@@ -49,8 +49,8 @@
 <!-- 1. गुप्त पिन लॉगिन बॉक्स -->
 <div id="login-box">
     <h3>ऐप खोलने के लिए गुप्त पिन डालें</h3>
-    <input type="password" inputmode="numeric" autocomplete="off" id="pin-input" placeholder="••••" style="text-align: center; font-size: 20px; letter-spacing: 5px;">
-    <button onclick="openApp()">ऐप खोलें (Login)</button>
+    <input type="password" inputmode="numeric" id="pin-input" placeholder="••••" style="text-align: center; font-size: 22px; letter-spacing: 6px;">
+    <button type="button" onclick="checkPin()">ऐप खोलें (Login)</button>
     <p id="error-msg" style="color: red; font-size: 14px; display: none;">❌ गलत पिन! कृपया सही पिन डालें।</p>
 </div>
 
@@ -69,7 +69,7 @@
         <div class="admin-panel">
             <h4>✏️ नई सूचना लिखें (Admin)</h4>
             <textarea id="new-notice" rows="3" placeholder="यहाँ नई सूचना लिखें..."></textarea>
-            <button class="save-btn" onclick="saveNotice()">सूचना सेव करें</button>
+            <button type="button" class="save-btn" onclick="saveNotice()">सूचना सेव करें</button>
         </div>
     </div>
 
@@ -92,7 +92,7 @@
             </select>
             <input type="text" id="hisab-desc" placeholder="विवरण (जैसे: मासिक चंदा या साउंड खर्च)">
             <input type="number" id="hisab-amount" placeholder="राशि (₹ में)">
-            <button class="save-btn" onclick="addHisab()">हिसाब जोड़ें</button>
+            <button type="button" class="save-btn" onclick="addHisab()">हिसाब जोड़ें</button>
         </div>
     </div>
 
@@ -107,7 +107,7 @@
             <h4>🖼️ नई फोटो अपलोड करें (Admin)</h4>
             <input type="file" id="photo-file" accept="image/*">
             <input type="text" id="photo-caption" placeholder="फोटो के बारे में लिखें (जैसे: कोजागिरी भजन)">
-            <button class="save-btn" id="upload-btn" onclick="uploadPhoto()">फोटो जोड़ें</button>
+            <button type="button" class="save-btn" id="upload-btn" onclick="uploadPhoto()">फोटो जोड़ें</button>
         </div>
     </div>
 
@@ -137,7 +137,7 @@
         <div class="admin-panel">
             <h4>👤 नया सदस्य या पदाधिकारी जोड़ें (Admin)</h4>
             <input type="text" id="member-name" placeholder="पद व नाम लिखें...">
-            <button class="save-btn" onclick="addMember()">जोड़ें</button>
+            <button type="button" class="save-btn" onclick="addMember()">जोड़ें</button>
         </div>
     </div>
 
@@ -147,36 +147,40 @@
         <p style="font-size: 13px; color: #555;">नया पिन डालने के बाद सेव बटन दबाएं:</p>
         <input type="password" inputmode="numeric" id="new-member-pin" placeholder="नया सदस्य पिन लिखें">
         <input type="password" inputmode="numeric" id="new-admin-pin" placeholder="नया एडमिन पिन लिखें">
-        <button class="save-btn" onclick="changePins()">नया पिन सेव करें</button>
+        <button type="button" class="save-btn" onclick="changePins()">नया पिन सेव करें</button>
     </div>
 
-    <button class="logout-btn" onclick="closeApp()">बाहर निकलें (Logout)</button>
+    <button type="button" class="logout-btn" onclick="closeApp()">बाहर निकलें (Logout)</button>
 </div>
 
-<!-- लॉगिन स्क्रिप्ट -->
+<!-- तुरंत काम करने वाला पिन कोड -->
 <script>
-    window.currentMemberPin = "1111";
-    window.currentAdminPin = "2027";
-    window.isAdmin = false;
+    var savedMemberPin = "1111";
+    var savedAdminPin = "2027";
+    var isAdminMode = false;
 
-    function openApp() {
-        var pin = document.getElementById("pin-input").value.trim();
+    function checkPin() {
+        var enteredPin = document.getElementById("pin-input").value.trim();
         var errorMsg = document.getElementById("error-msg");
-        var adminPanels = document.querySelectorAll(".admin-panel");
+        var adminBoxes = document.querySelectorAll(".admin-panel");
 
-        if (pin === window.currentMemberPin) {
-            window.isAdmin = false;
+        if (enteredPin === savedMemberPin) {
+            isAdminMode = false;
             document.getElementById("login-box").style.display = "none";
             document.getElementById("app-box").style.display = "block";
             document.getElementById("role-badge").innerText = "सदस्य मोड";
-            adminPanels.forEach(p => p.style.display = "none");
+            for (var i = 0; i < adminBoxes.length; i++) {
+                adminBoxes[i].style.display = "none";
+            }
             errorMsg.style.display = "none";
-        } else if (pin === window.currentAdminPin) {
-            window.isAdmin = true;
+        } else if (enteredPin === savedAdminPin) {
+            isAdminMode = true;
             document.getElementById("login-box").style.display = "none";
             document.getElementById("app-box").style.display = "block";
             document.getElementById("role-badge").innerText = "एडमिन मोड (Admin)";
-            adminPanels.forEach(p => p.style.display = "block");
+            for (var i = 0; i < adminBoxes.length; i++) {
+                adminBoxes[i].style.display = "block";
+            }
             errorMsg.style.display = "none";
         } else {
             errorMsg.style.display = "block";
@@ -208,12 +212,12 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // लाइव पिन पढ़ना
+    // डेटाबेस से नया पिन पढ़ना
     onSnapshot(doc(db, "mandal_data", "security"), (docSnap) => {
         if (docSnap.exists()) {
             const data = docSnap.data();
-            if (data.memberPin) window.currentMemberPin = String(data.memberPin);
-            if (data.adminPin) window.currentAdminPin = String(data.adminPin);
+            if (data.memberPin) savedMemberPin = String(data.memberPin);
+            if (data.adminPin) savedAdminPin = String(data.adminPin);
         }
     });
 
@@ -222,8 +226,8 @@
         const mPin = document.getElementById("new-member-pin").value.trim();
         const aPin = document.getElementById("new-admin-pin").value.trim();
         
-        const updatedMemberPin = mPin || window.currentMemberPin;
-        const updatedAdminPin = aPin || window.currentAdminPin;
+        const updatedMemberPin = mPin || savedMemberPin;
+        const updatedAdminPin = aPin || savedAdminPin;
 
         if (updatedMemberPin === updatedAdminPin) {
             return alert("❌ सदस्य पिन और एडमिन पिन एक जैसे नहीं हो सकते!");
@@ -234,6 +238,8 @@
                 memberPin: updatedMemberPin,
                 adminPin: updatedAdminPin
             });
+            savedMemberPin = updatedMemberPin;
+            savedAdminPin = updatedAdminPin;
             document.getElementById("new-member-pin").value = "";
             document.getElementById("new-admin-pin").value = "";
             alert("✅ पिन सफलतापूर्वक बदल गया है!");
@@ -282,7 +288,7 @@
             else kharch += amt;
 
             const sign = d.type === "jama" ? "🟢 +" : "🔴 -";
-            const delBtn = window.isAdmin ? `<button class="del-btn" onclick="deleteItem('hisab', '${docItem.id}')">हटाएं</button>` : "";
+            const delBtn = isAdminMode ? `<button type="button" class="del-btn" onclick="deleteItem('hisab', '${docItem.id}')">हटाएं</button>` : "";
             list.innerHTML += `<li>${sign} ₹${amt} - ${d.desc} ${delBtn}</li>`;
         });
 
@@ -323,7 +329,7 @@
         }
         snapshot.forEach((docItem) => {
             const d = docItem.data();
-            const delBtn = window.isAdmin ? `<button class="del-btn" onclick="deleteItem('photos', '${docItem.id}')">हटाएं</button>` : "";
+            const delBtn = isAdminMode ? `<button type="button" class="del-btn" onclick="deleteItem('photos', '${docItem.id}')">हटाएं</button>` : "";
             grid.innerHTML += `
                 <div class="photo-item">
                     <img src="${d.img}" alt="फोटो">
@@ -383,7 +389,7 @@
         const list = document.getElementById("member-list");
         list.innerHTML = "";
         snapshot.forEach((docItem) => {
-            const delBtn = window.isAdmin ? `<button class="del-btn" onclick="deleteItem('members', '${docItem.id}')">हटाएं</button>` : "";
+            const delBtn = isAdminMode ? `<button type="button" class="del-btn" onclick="deleteItem('members', '${docItem.id}')">हटाएं</button>` : "";
             list.innerHTML += `<li>12+. ${docItem.data().name} ${delBtn}</li>`;
         });
     });
