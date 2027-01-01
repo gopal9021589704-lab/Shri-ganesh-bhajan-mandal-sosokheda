@@ -5,359 +5,407 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>श्री गणेश भजन मंडल, सोसोखेड़ा</title>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { margin: 0; background-color: #fff8f0; color: #333; padding-bottom: 70px; }
-        header { background: linear-gradient(135deg, #ff6600, #cc3300); color: white; text-align: center; padding: 20px 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        header h1 { margin: 0; font-size: 1.5rem; }
-        header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
+        body { font-family: sans-serif; background: #fff8f0; margin: 0; padding: 0; color: #333; }
+        header { background: #e65100; color: white; text-align: center; padding: 15px; }
+        header h1 { margin: 0; font-size: 22px; }
+        header p { margin: 5px 0 0; font-size: 14px; }
         
-        .nav-tabs { display: flex; background: #ffe0cc; overflow-x: auto; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #ff6600; }
-        .nav-tabs button { flex: 1; padding: 12px 8px; border: none; background: none; font-weight: bold; color: #992600; cursor: pointer; white-space: nowrap; font-size: 0.9rem; }
-        .nav-tabs button.active { background: #ff6600; color: white; }
+        /* लॉगिन स्क्रीन */
+        #login-box { max-width: 350px; margin: 40px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        input, textarea, select { width: 92%; padding: 10px; margin: 8px 0; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background: #e65100; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 5px; cursor: pointer; width: 92%; font-weight: bold; margin-top: 5px; }
+        button:active { background: #bf360c; }
+        
+        /* मुख्य ऐप स्क्रीन */
+        #app-box { display: none; padding: 15px; max-width: 600px; margin: auto; }
+        .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #e65100; }
+        .card h3 { margin-top: 0; color: #e65100; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .badge { background: #2e7d32; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+        .admin-panel { display: none; background: #fff3e0; padding: 12px; border-radius: 6px; margin-top: 12px; border: 1px dashed #e65100; }
+        .admin-panel h4 { margin: 0 0 8px 0; color: #bf360c; font-size: 15px; }
+        .hisab-row { display: flex; justify-content: space-between; font-size: 16px; margin: 6px 0; }
+        .logout-btn { background: #555; margin-top: 15px; width: 100%; }
+        .save-btn { background: #2e7d32; width: 100%; }
+        .del-btn { background: #c62828; padding: 4px 8px; font-size: 12px; width: auto; margin-left: 8px; border-radius: 4px; }
+        ul, ol { padding-left: 20px; margin: 5px 0; }
+        li { margin-bottom: 8px; }
+        .pad-box { background: #fff3e0; padding: 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #d84315; }
+        .pad-box p { margin: 6px 0; font-size: 16px; }
 
-        .container { padding: 15px; max-width: 800px; margin: auto; }
-        .section { display: none; }
-        .section.active { display: block; }
-
-        .card { background: white; border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-left: 4px solid #ff6600; }
-        h2 { color: #cc3300; margin-top: 0; font-size: 1.2rem; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-
-        input, select, textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
-        button.btn { background: #ff6600; color: white; border: none; padding: 10px 15px; border-radius: 6px; font-size: 1rem; cursor: pointer; width: 100%; font-weight: bold; margin-top: 5px; }
-        button.btn:hover { background: #cc3300; }
-        button.btn-danger { background: #d9534f; width: auto; padding: 5px 10px; font-size: 0.8rem; }
-
-        .summary-box { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 15px; text-align: center; }
-        .summary-item { flex: 1; padding: 10px; border-radius: 8px; color: white; font-weight: bold; }
-        .bg-green { background: #28a745; }
-        .bg-red { background: #dc3545; }
-        .bg-blue { background: #007bff; }
-
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #ffe0cc; color: #992600; }
-
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-        .gallery-item { background: white; padding: 5px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); text-align: center; }
-        .gallery-item img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; }
-        .gallery-item p { margin: 5px 0; font-size: 0.85rem; }
-
-        .admin-only { display: none; }
-        .admin-badge { background: #28a745; color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; display: none; }
+        /* फोटो गैलरी */
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        .photo-item { background: #fafafa; border: 1px solid #ddd; border-radius: 6px; padding: 6px; text-align: center; }
+        .photo-item img { width: 100%; height: 130px; object-fit: cover; border-radius: 4px; }
+        .photo-caption { font-size: 13px; margin: 5px 0; color: #444; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>🚩 श्री गणेश भजन मंडल, सोसोखेड़ा 🚩</h1>
-    <p>ता. धारणी, जि. अमरावती | भक्ति, सेवा और संगठन <span id="adminBadge" class="admin-badge">एडमिन मोड चालू</span></p>
+    <h1>🚩 श्री गणेश भजन मंडल 🚩</h1>
+    <p>ग्राम - सोसोखेड़ा, ता. धारणी, जि. अमरावती (पंजी. क्र. Maha/44/26)</p>
 </header>
 
-<div class="nav-tabs">
-    <button class="active" onclick="showTab('home', this)">🏠 मुख्य पृष्ठ</button>
-    <button onclick="showTab('hisab', this)">💰 हिसाब-किताब</button>
-    <button onclick="showTab('members', this)">👥 सदस्य</button>
-    <button onclick="showTab('gallery', this)">🖼️ गैलरी</button>
-    <button onclick="showTab('admin', this)">🔐 एडमिन</button>
+<!-- 1. गुप्त पिन लॉगिन बॉक्स (कहीं कोई पिन नहीं दिखेगा) -->
+<div id="login-box">
+    <h3>ऐप खोलने के लिए गुप्त पिन डालें</h3>
+    <input type="password" inputmode="numeric" autocomplete="off" id="pin-input" placeholder="••••" style="text-align: center; font-size: 20px; letter-spacing: 5px;">
+    <button onclick="openApp()">ऐप खोलें (Login)</button>
+    <p id="error-msg" style="color: red; font-size: 14px; display: none;">❌ गलत पिन! कृपया सही पिन डालें।</p>
 </div>
 
-<div class="container">
+<!-- 2. मुख्य ऐप -->
+<div id="app-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span id="db-status" style="font-size: 12px; color: #e65100; font-weight: bold;">⏳ डेटाबेस जुड़ रहा है...</span>
+        <span id="role-badge" class="badge">सदस्य मोड</span>
+    </div>
 
-    <!-- 1. मुख्य पृष्ठ एवं सूचनाएं -->
-    <div id="home" class="section active">
-        <div class="card">
-            <h2>🙏 मंडल परिचय</h2>
-            <p><strong>श्री गणेश भजन मंडल, सोसोखेड़ा</strong> में आपका स्वागत है। हमारा उद्देश्य गांव में भक्तिमय वातावरण बनाए रखना, पारंपरिक भजन-कीर्तन का आयोजन करना और सामाजिक सेवा में योगदान देना है।</p>
-            <p>📞 <strong>भजन बुकिंग एवं संपर्क:</strong> ग्राम सोसोखेड़ा, ता. धारणी</p>
-        </div>
-
-        <div class="card">
-            <h2>📢 आगामी कार्यक्रम एवं सूचनाएं</h2>
-            <div class="admin-only">
-                <input type="text" id="noticeTitle" placeholder="सूचना का शीर्षक (जैसे: महाशिवरात्रि भजन)">
-                <textarea id="noticeDesc" rows="2" placeholder="विवरण (तारीख, समय और स्थान लिखें)"></textarea>
-                <button class="btn" onclick="addNotice()">सूचना जोड़ें</button>
-                <hr>
-            </div>
-            <div id="noticeList">डेटा लोड हो रहा है...</div>
+    <!-- सूचना बोर्ड -->
+    <div class="card">
+        <h3>📢 सूचना बोर्ड</h3>
+        <p id="notice-text" style="font-size: 16px; line-height: 1.5;">लोड हो रहा है...</p>
+        
+        <div class="admin-panel">
+            <h4>✏️ नई सूचना लिखें (Admin)</h4>
+            <textarea id="new-notice" rows="3" placeholder="यहाँ नई सूचना लिखें..."></textarea>
+            <button class="save-btn" onclick="saveNotice()">सूचना सेव करें</button>
         </div>
     </div>
 
-    <!-- 2. हिसाब-किताब (आय-व्यय) -->
-    <div id="hisab" class="section">
-        <div class="summary-box">
-            <div class="summary-item bg-green">कुल जमा<br>₹<span id="totalIncome">0</span></div>
-            <div class="summary-item bg-red">कुल खर्च<br>₹<span id="totalExpense">0</span></div>
-            <div class="summary-item bg-blue">शेष राशि<br>₹<span id="totalBalance">0</span></div>
-        </div>
+    <!-- हिसाब-किताब -->
+    <div class="card">
+        <h3>💰 मंडल हिसाब-किताब</h3>
+        <div class="hisab-row"><span>कुल जमा राशि:</span> <b style="color: green;">₹ <span id="total-jama">0</span></b></div>
+        <div class="hisab-row"><span>कुल खर्च राशि:</span> <b style="color: red;">₹ <span id="total-kharch">0</span></b></div>
+        <hr>
+        <div class="hisab-row" style="font-size: 18px;"><span>शेष बची राशि:</span> <b>₹ <span id="total-shesh">0</span></b></div>
 
-        <div class="card admin-only">
-            <h2>➕ नया हिसाब जोड़ें</h2>
-            <select id="txType">
-                <option value="income">जमा (आय / चंदा)</option>
-                <option value="expense">खर्च (व्यय)</option>
+        <h4 style="margin: 15px 0 5px; font-size: 14px; color: #555;">हाल के लेन-देन:</h4>
+        <ul id="hisab-list" style="font-size: 14px;"></ul>
+
+        <div class="admin-panel">
+            <h4>➕ नया हिसाब जोड़ें (Admin)</h4>
+            <select id="hisab-type">
+                <option value="jama">जमा (+)</option>
+                <option value="kharch">खर्च (-)</option>
             </select>
-            <input type="text" id="txDesc" placeholder="विवरण (जैसे: साउंड सिस्टम, चंदा)">
-            <input type="number" id="txAmount" placeholder="राशि (₹ में)">
-            <input type="date" id="txDate">
-            <button class="btn" onclick="addTransaction()">हिसाब सेव करें</button>
-        </div>
-
-        <div class="card">
-            <h2>📊 पूरा विवरण</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>तारीख</th>
-                        <th>विवरण</th>
-                        <th>राशि</th>
-                        <th class="admin-only">हटाएं</th>
-                    </tr>
-                </thead>
-                <tbody id="txList"></tbody>
-            </table>
+            <input type="text" id="hisab-desc" placeholder="विवरण (जैसे: मासिक चंदा या साउंड खर्च)">
+            <input type="number" id="hisab-amount" placeholder="राशि (₹ में)">
+            <button class="save-btn" onclick="addHisab()">हिसाब जोड़ें</button>
         </div>
     </div>
 
-    <!-- 3. सदस्य सूची -->
-    <div id="members" class="section">
-        <div class="card admin-only">
-            <h2>➕ नया सदस्य जोड़ें</h2>
-            <input type="text" id="memName" placeholder="सदस्य का पूरा नाम">
-            <input type="text" id="memRole" placeholder="पद (जैसे: अध्यक्ष, गायक, तबला वादक, सदस्य)">
-            <input type="tel" id="memPhone" placeholder="मोबाइल नंबर">
-            <button class="btn" onclick="addMember()">सदस्य जोड़ें</button>
+    <!-- फोटो गैलरी -->
+    <div class="card">
+        <h3>📸 फोटो गैलरी</h3>
+        <div id="gallery-list" class="gallery-grid">
+            <p style="font-size: 14px; color: #666;">फोटो लोड हो रही हैं...</p>
         </div>
 
-        <div class="card">
-            <h2>👥 मंडल के पदाधिकारी एवं सदस्य</h2>
-            <div id="memberList">डेटा लोड हो रहा है...</div>
+        <div class="admin-panel">
+            <h4>🖼️ नई फोटो अपलोड करें (Admin)</h4>
+            <input type="file" id="photo-file" accept="image/*">
+            <input type="text" id="photo-caption" placeholder="फोटो के बारे में लिखें (जैसे: कोजागिरी भजन)">
+            <button class="save-btn" id="upload-btn" onclick="uploadPhoto()">फोटो जोड़ें</button>
         </div>
     </div>
 
-    <!-- 4. फोटो गैलरी -->
-    <div id="gallery" class="section">
-        <div class="card admin-only">
-            <h2>📸 नई फोटो अपलोड करें</h2>
-            <input type="file" id="photoInput" accept="image/*">
-            <input type="text" id="photoCaption" placeholder="फोटो के बारे में लिखें (जैसे: गणेश उत्सव 2027)">
-            <button class="btn" onclick="uploadPhoto()">फोटो गैलरी में डालें</button>
+    <!-- मंडल पदाधिकारी व सदस्य -->
+    <div class="card">
+        <h3>👥 मंडल पदाधिकारी व सदस्य</h3>
+        
+        <div class="pad-box">
+            <p><b>🔸 अध्यक्ष:</b> श्री कुंजीलाल सावलकर</p>
+            <p><b>🔸 उपाध्यक्ष:</b> श्री दयाराम मावस्कर</p>
+            <p><b>🔸 सचिव:</b> श्री बिनेस सावलकर</p>
+            <p><b>🔸 कोषाध्यक्ष:</b> श्री गोपाल खड़के</p>
         </div>
 
-        <div class="card">
-            <h2>🖼️ यादगार पल</h2>
-            <div class="gallery-grid" id="galleryGrid">फोटो लोड हो रही हैं...</div>
+        <h4 style="margin: 10px 0 5px; color: #555;">मंडल सदस्य व कलाकार:</h4>
+        <ol start="5" id="default-members" style="font-size: 16px; line-height: 1.6;">
+            <li>श्री रामजी सावरकर</li>
+            <li>श्री नारायण मावस्कर</li>
+            <li>श्री गणेश बेठेकर</li>
+            <li>श्री संतु सावलकर</li>
+            <li>श्री सुखराम जामुनकर</li>
+            <li>श्री संतोष बेठेकर</li>
+            <li>श्री सुधीर बेठेकर</li>
+        </ol>
+        <ul id="member-list" style="font-size: 16px; margin-top: 8px;"></ul>
+
+        <div class="admin-panel">
+            <h4>👤 नया सदस्य या पदाधिकारी जोड़ें (Admin)</h4>
+            <input type="text" id="member-name" placeholder="पद व नाम लिखें...">
+            <button class="save-btn" onclick="addMember()">जोड़ें</button>
         </div>
     </div>
 
-    <!-- 5. एडमिन लॉगिन -->
-    <div id="admin" class="section">
-        <div class="card" id="loginBox">
-            <h2>🔐 एडमिन लॉगिन</h2>
-            <p>हिसाब, सदस्य या फोटो जोड़ने के लिए एडमिन पासवर्ड डालें:</p>
-            <input type="password" id="adminPass" placeholder="पासवर्ड डालें (डिफ़ॉल्ट: ganesh2027)">
-            <button class="btn" onclick="loginAdmin()">लॉगिन करें</button>
-        </div>
-        <div class="card" id="logoutBox" style="display:none;">
-            <h2>✅ आप एडमिन के रूप में लॉगिन हैं</h2>
-            <p>अब आप सभी टैब में जाकर नया डेटा जोड़ या हटा सकते हैं।</p>
-            <button class="btn btn-danger" style="width:100%; font-size:1rem; padding:10px;" onclick="logoutAdmin()">लॉगआउट करें</button>
-        </div>
+    <!-- पिन बदलने की सेटिंग (सिर्फ एडमिन को दिखेगी) -->
+    <div class="card admin-panel" style="border-left: 5px solid #2e7d32;">
+        <h3 style="color: #2e7d32;">🔐 पिन (Password) बदलें</h3>
+        <p style="font-size: 13px; color: #555;">नया पिन डालने के बाद सेव बटन दबाएं:</p>
+        <input type="password" inputmode="numeric" id="new-member-pin" placeholder="नया सदस्य पिन लिखें">
+        <input type="password" inputmode="numeric" id="new-admin-pin" placeholder="नया एडमिन पिन लिखें">
+        <button class="save-btn" onclick="changePins()">नया पिन सेव करें</button>
     </div>
 
+    <button class="logout-btn" onclick="closeApp()">बाहर निकलें (Logout)</button>
 </div>
+
+<!-- लॉगिन स्क्रिप्ट -->
+<script>
+    window.currentMemberPin = "1111";
+    window.currentAdminPin = "2027";
+    window.isAdmin = false;
+
+    function openApp() {
+        var pin = document.getElementById("pin-input").value.trim();
+        var errorMsg = document.getElementById("error-msg");
+        var adminPanels = document.querySelectorAll(".admin-panel");
+
+        if (pin === window.currentMemberPin) {
+            window.isAdmin = false;
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("app-box").style.display = "block";
+            document.getElementById("role-badge").innerText = "सदस्य मोड";
+            adminPanels.forEach(p => p.style.display = "none");
+            errorMsg.style.display = "none";
+        } else if (pin === window.currentAdminPin) {
+            window.isAdmin = true;
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("app-box").style.display = "block";
+            document.getElementById("role-badge").innerText = "एडमिन मोड (Admin)";
+            adminPanels.forEach(p => p.style.display = "block");
+            errorMsg.style.display = "none";
+        } else {
+            errorMsg.style.display = "block";
+        }
+    }
+
+    function closeApp() {
+        document.getElementById("pin-input").value = "";
+        document.getElementById("app-box").style.display = "none";
+        document.getElementById("login-box").style.display = "block";
+    }
+</script>
 
 <!-- Firebase SDK -->
 <script type="module">
     import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy } from "https://gstatic.com";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } from "https://gstatic.com";
 
-    // आपका असली Firebase Config
     const firebaseConfig = {
-      apiKey: "AIzaSyBf1_S4rMlDaMZFMHXPgWPxARK84qS-zSo",
-      authDomain: "shri-ganesh-bhajan-mandal.firebaseapp.com",
-      projectId: "shri-ganesh-bhajan-mandal",
-      storageBucket: "shri-ganesh-bhajan-mandal.firebasestorage.app",
-      messagingSenderId: "203904787815",
-      appId: "1:203904787815:web:5fc98a00c8c346b2b57bc2",
-      measurementId: "G-K3PMLBEV9Z"
+        apiKey: "AIzaSyBf1_S4rMlDaMZFMHXPgWPxARK84qS-zSo",
+        authDomain: "firebaseapp.com",
+        projectId: "shri-ganesh-bhajan-mandal",
+        storageBucket: "shri-ganesh-bhajan-mandal.firebasestorage.app",
+        messagingSenderId: "203904787815",
+        appId: "1:203904787815:web:5fc98a00c8c346b2b57bc2",
+        measurementId: "G-K3PMLBEV9Z"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    let isAdmin = localStorage.getItem('mandalAdmin') === 'true';
+    // लाइव पिन पढ़ना
+    onSnapshot(doc(db, "mandal_data", "security"), (docSnap) => {
+        if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (data.memberPin) window.currentMemberPin = String(data.memberPin);
+            if (data.adminPin) window.currentAdminPin = String(data.adminPin);
+        }
+    });
 
-    window.updateAdminUI = function() {
-        document.querySelectorAll('.admin-only').forEach(el => {
-            el.style.display = isAdmin ? (el.tagName === 'TH' || el.tagName === 'TD' ? 'table-cell' : 'block') : 'none';
-        });
-        document.getElementById('adminBadge').style.display = isAdmin ? 'inline-block' : 'none';
-        document.getElementById('loginBox').style.display = isAdmin ? 'none' : 'block';
-        document.getElementById('logoutBox').style.display = isAdmin ? 'block' : 'none';
+    // नया पिन सेव करना
+    window.changePins = async function() {
+        const mPin = document.getElementById("new-member-pin").value.trim();
+        const aPin = document.getElementById("new-admin-pin").value.trim();
+        
+        const updatedMemberPin = mPin || window.currentMemberPin;
+        const updatedAdminPin = aPin || window.currentAdminPin;
+
+        if (updatedMemberPin === updatedAdminPin) {
+            return alert("❌ सदस्य पिन और एडमिन पिन एक जैसे नहीं हो सकते!");
+        }
+
+        try {
+            await setDoc(doc(db, "mandal_data", "security"), {
+                memberPin: updatedMemberPin,
+                adminPin: updatedAdminPin
+            });
+            document.getElementById("new-member-pin").value = "";
+            document.getElementById("new-admin-pin").value = "";
+            alert("✅ पिन सफलतापूर्वक बदल गया है!");
+        } catch (e) {
+            alert("❌ पिन नहीं बदला जा सका! कारण: " + e.message);
+        }
     };
 
-    window.loginAdmin = function() {
-        const pass = document.getElementById('adminPass').value;
-        if (pass === "ganesh2027") {
-            isAdmin = true;
-            localStorage.setItem('mandalAdmin', 'true');
-            updateAdminUI();
-            alert("सफलतापूर्वक एडमिन लॉगिन हो गया!");
+    // 1. लाइव सूचना पढ़ना
+    onSnapshot(doc(db, "mandal_data", "notice"), (docSnap) => {
+        document.getElementById("db-status").innerText = "🟢 ऑनलाइन जुड़ा हुआ";
+        document.getElementById("db-status").style.color = "green";
+        if (docSnap.exists()) {
+            document.getElementById("notice-text").innerText = docSnap.data().text;
         } else {
-            alert("गलत पासवर्ड! कृपया सही पासवर्ड डालें।");
+            document.getElementById("notice-text").innerText = "अगला भजन कार्यक्रम रविवार शाम 7:00 बजे रखा गया है।";
         }
-    };
-
-    window.logoutAdmin = function() {
-        isAdmin = false;
-        localStorage.removeItem('mandalAdmin');
-        updateAdminUI();
-        alert("लॉगआउट हो गया।");
-    };
-
-    window.showTab = function(tabId, btn) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-        updateAdminUI();
-    };
-
-    window.deleteItem = async function(colName, id) {
-        if (confirm("क्या आप वाकई इसे हटाना चाहते हैं?")) {
-            await deleteDoc(doc(db, colName, id));
-        }
-    };
-
-    // --- 1. सूचनाएं ---
-    window.addNotice = async function() {
-        const title = document.getElementById('noticeTitle').value.trim();
-        const desc = document.getElementById('noticeDesc').value.trim();
-        if (!title || !desc) return alert("कृपया शीर्षक और विवरण दोनों भरें।");
-        await addDoc(collection(db, "notices"), { title, desc, createdAt: Date.now() });
-        document.getElementById('noticeTitle').value = '';
-        document.getElementById('noticeDesc').value = '';
-    };
-
-    onSnapshot(query(collection(db, "notices"), orderBy("createdAt", "desc")), (snap) => {
-        const list = document.getElementById('noticeList');
-        list.innerHTML = snap.empty ? "<p>अभी कोई नई सूचना नहीं है।</p>" : "";
-        snap.forEach(d => {
-            const data = d.data();
-            list.innerHTML += `<div style="border-bottom:1px solid #eee; padding:8px 0;">
-                <strong>📌 ${data.title}</strong>
-                <p style="margin:4px 0;">${data.desc}</p>
-                <button class="btn btn-danger admin-only" onclick="deleteItem('notices', '${d.id}')">हटाएं</button>
-            </div>`;
-        });
-        updateAdminUI();
+    }, (error) => {
+        document.getElementById("db-status").innerText = "🔴 कनेक्शन एरर: " + error.code;
+        document.getElementById("db-status").style.color = "red";
     });
 
-    // --- 2. हिसाब-किताब ---
-    window.addTransaction = async function() {
-        const type = document.getElementById('txType').value;
-        const desc = document.getElementById('txDesc').value.trim();
-        const amount = Number(document.getElementById('txAmount').value);
-        const date = document.getElementById('txDate').value || new Date().toISOString().split('T')[0];
-        if (!desc || !amount) return alert("कृपया विवरण और राशि भरें।");
-        await addDoc(collection(db, "transactions"), { type, desc, amount, date, createdAt: Date.now() });
-        document.getElementById('txDesc').value = '';
-        document.getElementById('txAmount').value = '';
+    window.saveNotice = async function() {
+        const text = document.getElementById("new-notice").value.trim();
+        if (!text) return alert("कृपया सूचना लिखें!");
+        try {
+            await setDoc(doc(db, "mandal_data", "notice"), { text: text });
+            document.getElementById("new-notice").value = "";
+            alert("✅ नई सूचना सेव हो गई!");
+        } catch (e) {
+            alert("❌ सेव नहीं हुआ! कारण: " + e.message);
+        }
     };
 
-    onSnapshot(query(collection(db, "transactions"), orderBy("createdAt", "desc")), (snap) => {
-        const list = document.getElementById('txList');
-        let inc = 0, exp = 0;
+    // 2. लाइव हिसाब-किताब पढ़ना
+    const qHisab = query(collection(db, "hisab"), orderBy("time", "desc"));
+    onSnapshot(qHisab, (snapshot) => {
+        let jama = 0, kharch = 0;
+        const list = document.getElementById("hisab-list");
         list.innerHTML = "";
-        snap.forEach(d => {
-            const data = d.data();
-            if (data.type === 'income') inc += data.amount;
-            else exp += data.amount;
-            const color = data.type === 'income' ? 'green' : 'red';
-            const sign = data.type === 'income' ? '+' : '-';
-            list.innerHTML += `<tr>
-                <td>${data.date}</td>
-                <td>${data.desc}</td>
-                <td style="color:${color}; font-weight:bold;">${sign}₹${data.amount}</td>
-                <td class="admin-only"><button class="btn btn-danger" onclick="deleteItem('transactions', '${d.id}')">X</button></td>
-            </tr>`;
+
+        snapshot.forEach((docItem) => {
+            const d = docItem.data();
+            const amt = Number(d.amount) || 0;
+            if (d.type === "jama") jama += amt;
+            else kharch += amt;
+
+            const sign = d.type === "jama" ? "🟢 +" : "🔴 -";
+            const delBtn = window.isAdmin ? `<button class="del-btn" onclick="deleteItem('hisab', '${docItem.id}')">हटाएं</button>` : "";
+            list.innerHTML += `<li>${sign} ₹${amt} - ${d.desc} ${delBtn}</li>`;
         });
-        document.getElementById('totalIncome').innerText = inc;
-        document.getElementById('totalExpense').innerText = exp;
-        document.getElementById('totalBalance').innerText = inc - exp;
-        updateAdminUI();
+
+        document.getElementById("total-jama").innerText = jama;
+        document.getElementById("total-kharch").innerText = kharch;
+        document.getElementById("total-shesh").innerText = jama - kharch;
     });
 
-    // --- 3. सदस्य ---
-    window.addMember = async function() {
-        const name = document.getElementById('memName').value.trim();
-        const role = document.getElementById('memRole').value.trim();
-        const phone = document.getElementById('memPhone').value.trim();
-        if (!name || !role) return alert("नाम और पद लिखना ज़रूरी है।");
-        await addDoc(collection(db, "members"), { name, role, phone, createdAt: Date.now() });
-        document.getElementById('memName').value = '';
-        document.getElementById('memRole').value = '';
-        document.getElementById('memPhone').value = '';
+    window.addHisab = async function() {
+        const type = document.getElementById("hisab-type").value;
+        const desc = document.getElementById("hisab-desc").value.trim();
+        const amount = document.getElementById("hisab-amount").value;
+        if (!desc || !amount) return alert("विवरण और राशि दोनों भरें!");
+
+        try {
+            await addDoc(collection(db, "hisab"), {
+                type: type,
+                desc: desc,
+                amount: Number(amount),
+                time: Date.now()
+            });
+            document.getElementById("hisab-desc").value = "";
+            document.getElementById("hisab-amount").value = "";
+            alert("✅ हिसाब जुड़ गया!");
+        } catch (e) {
+            alert("❌ सेव नहीं हुआ! कारण: " + e.message);
+        }
     };
 
-    onSnapshot(query(collection(db, "members"), orderBy("createdAt", "asc")), (snap) => {
-        const list = document.getElementById('memberList');
-        list.innerHTML = snap.empty ? "<p>अभी कोई सदस्य नहीं जोड़ा गया है।</p>" : "";
-        snap.forEach(d => {
-            const data = d.data();
-            list.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding:8px 0;">
-                <div><strong>${data.name}</strong> (${data.role})<br><small>📞 ${data.phone || 'उपलब्ध नहीं'}</small></div>
-                <button class="btn btn-danger admin-only" onclick="deleteItem('members', '${d.id}')">हटाएं</button>
-            </div>`;
+    // 3. लाइव फोटो गैलरी
+    const qPhotos = query(collection(db, "photos"), orderBy("time", "desc"));
+    onSnapshot(qPhotos, (snapshot) => {
+        const grid = document.getElementById("gallery-list");
+        grid.innerHTML = "";
+        if (snapshot.empty) {
+            grid.innerHTML = "<p style='font-size:14px; color:#666;'>अभी कोई फोटो नहीं है।</p>";
+            return;
+        }
+        snapshot.forEach((docItem) => {
+            const d = docItem.data();
+            const delBtn = window.isAdmin ? `<button class="del-btn" onclick="deleteItem('photos', '${docItem.id}')">हटाएं</button>` : "";
+            grid.innerHTML += `
+                <div class="photo-item">
+                    <img src="${d.img}" alt="फोटो">
+                    <div class="photo-caption">${d.caption || ""}</div>
+                    ${delBtn}
+                </div>
+            `;
         });
-        updateAdminUI();
     });
 
-    // --- 4. फोटो गैलरी (Image Compression के साथ) ---
     window.uploadPhoto = function() {
-        const file = document.getElementById('photoInput').files[0];
-        const caption = document.getElementById('photoCaption').value.trim() || "भजन मंडल कार्यक्रम";
-        if (!file) return alert("कृपया पहले कोई फोटो चुनें।");
+        const fileInput = document.getElementById("photo-file");
+        const caption = document.getElementById("photo-caption").value.trim();
+        const btn = document.getElementById("upload-btn");
+
+        if (!fileInput.files || !fileInput.files[0]) return alert("कृपया पहले कोई फोटो चुनें!");
+        btn.innerText = "अपलोड हो रहा है...";
+        btn.disabled = true;
 
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = function(event) {
             const img = new Image();
             img.onload = async function() {
-                const canvas = document.createElement('canvas');
+                const canvas = document.createElement("canvas");
                 const maxW = 500;
                 const scale = maxW / img.width;
                 canvas.width = maxW;
                 canvas.height = img.height * scale;
-                const ctx = canvas.getContext('2d');
+                const ctx = canvas.getContext("2d");
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
+                const compressedBase64 = canvas.toDataURL("image/jpeg", 0.6);
 
-                await addDoc(collection(db, "gallery"), { image: compressedBase64, caption, createdAt: Date.now() });
-                document.getElementById('photoInput').value = '';
-                document.getElementById('photoCaption').value = '';
-                alert("फोटो अपलोड हो गई!");
+                try {
+                    await addDoc(collection(db, "photos"), {
+                        img: compressedBase64,
+                        caption: caption,
+                        time: Date.now()
+                    });
+                    fileInput.value = "";
+                    document.getElementById("photo-caption").value = "";
+                    alert("✅ फोटो गैलरी में जुड़ गई!");
+                } catch (e) {
+                    alert("❌ फोटो सेव नहीं हुई! कारण: " + e.message);
+                } finally {
+                    btn.innerText = "फोटो जोड़ें";
+                    btn.disabled = false;
+                }
             };
-            img.src = e.target.result;
+            img.src = event.target.result;
         };
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(fileInput.files[0]);
     };
 
-    onSnapshot(query(collection(db, "gallery"), orderBy("createdAt", "desc")), (snap) => {
-        const grid = document.getElementById('galleryGrid');
-        grid.innerHTML = snap.empty ? "<p>गैलरी में अभी कोई फोटो नहीं है।</p>" : "";
-        snap.forEach(d => {
-            const data = d.data();
-            grid.innerHTML += `<div class="gallery-item">
-                <img src="${data.image}" alt="फोटो">
-                <p>${data.caption}</p>
-                <button class="btn btn-danger admin-only" onclick="deleteItem('gallery', '${d.id}')">हटाएं</button>
-            </div>`;
+    // 4. अतिरिक्त नए सदस्य पढ़ना
+    const qMembers = query(collection(db, "members"), orderBy("time", "asc"));
+    onSnapshot(qMembers, (snapshot) => {
+        const list = document.getElementById("member-list");
+        list.innerHTML = "";
+        snapshot.forEach((docItem) => {
+            const delBtn = window.isAdmin ? `<button class="del-btn" onclick="deleteItem('members', '${docItem.id}')">हटाएं</button>` : "";
+            list.innerHTML += `<li>12+. ${docItem.data().name} ${delBtn}</li>`;
         });
-        updateAdminUI();
     });
 
-    updateAdminUI();
+    window.addMember = async function() {
+        const name = document.getElementById("member-name").value.trim();
+        if (!name) return alert("सदस्य का नाम लिखें!");
+        try {
+            await addDoc(collection(db, "members"), { name: name, time: Date.now() });
+            document.getElementById("member-name").value = "";
+            alert("✅ नए सदस्य का नाम जुड़ गया!");
+        } catch (e) {
+            alert("❌ सेव नहीं हुआ! कारण: " + e.message);
+        }
+    };
+
+    window.deleteItem = async function(colName, id) {
+        if (confirm("क्या आप इसे हटाना चाहते हैं?")) {
+            await deleteDoc(doc(db, colName, id));
+        }
+    };
 </script>
+
 </body>
 </html>
