@@ -159,8 +159,14 @@
     var savedAdminPin = "2027";
     var isAdminMode = false;
 
+    function normalizeDigits(str) {
+        var hindiDigits = ['०','१','२','३','४','५','६','७','८','९'];
+        return str.replace(/[०-९]/g, function(w) { return hindiDigits.indexOf(w); }).trim();
+    }
+
     function checkPin() {
-        var enteredPin = document.getElementById("pin-input").value.trim();
+        var rawPin = document.getElementById("pin-input").value;
+        var enteredPin = normalizeDigits(rawPin);
         var errorMsg = document.getElementById("error-msg");
         var adminBoxes = document.querySelectorAll(".admin-panel");
 
@@ -223,8 +229,8 @@
 
     // नया पिन सेव करना
     window.changePins = async function() {
-        const mPin = document.getElementById("new-member-pin").value.trim();
-        const aPin = document.getElementById("new-admin-pin").value.trim();
+        const mPin = normalizeDigits(document.getElementById("new-member-pin").value);
+        const aPin = normalizeDigits(document.getElementById("new-admin-pin").value);
         
         const updatedMemberPin = mPin || savedMemberPin;
         const updatedAdminPin = aPin || savedAdminPin;
